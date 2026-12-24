@@ -115,7 +115,7 @@ const translations = {
       educationText:
         "Bachelor+4 en Technologies de l'Information et de la Communication (Génie Logiciel) - University Polytechnique of Gitega, 2025.",
       position: "Expérience principale",
-      positionText: "Co-Founder & Lead Developer chez RundiNova Tech (Gitega) - Juin 2024 à Février 2026.",
+      positionText: "Co-Founder & Lead Developer chez RundiNova Tech (Gitega) - depuis juin 2024.",
       skills: "Compétences clés",
       skillsList: [
         "Django, Flutter, React, Riverpod",
@@ -165,7 +165,7 @@ const translations = {
       experienceTitle: "Expérience",
       experienceRole: "Co-Founder & Lead Developer",
       experienceCompany: "RundiNova Tech - Gitega",
-      experiencePeriod: "Juin 2024 - Février 2026",
+      experiencePeriod: "Juin 2024 - Aujourd'hui",
       experienceItems: [
         "Cofondation d'une startup technologique livrant des solutions Web, Mobile, IA et Blockchain.",
         "Conception et déploiement de systèmes backend évolutifs avec Django et des APIs REST sécurisées.",
@@ -334,7 +334,7 @@ const translations = {
       educationText:
         "Bachelor+4 in Information and Communication Technologies (Software Engineering) - University Polytechnique of Gitega, 2025.",
       position: "Main Experience",
-      positionText: "Co-Founder & Lead Developer at RundiNova Tech (Gitega) - June 2024 to February 2026.",
+      positionText: "Co-Founder & Lead Developer at RundiNova Tech (Gitega) - since June 2024.",
       skills: "Core Strengths",
       skillsList: [
         "Django, Flutter, React, Riverpod",
@@ -384,7 +384,7 @@ const translations = {
       experienceTitle: "Experience",
       experienceRole: "Co-Founder & Lead Developer",
       experienceCompany: "RundiNova Tech - Gitega",
-      experiencePeriod: "June 2024 - February 2026",
+      experiencePeriod: "June 2024 - Present",
       experienceItems: [
         "Co-founded a technology startup delivering Web, Mobile, AI and Blockchain solutions to clients.",
         "Designed and deployed scalable backend systems using Django and secure REST APIs.",
@@ -702,13 +702,15 @@ export default function Portfolio() {
               </Button>
 
               <Button
-                onClick={() => window.open("https://wa.me/25768497372", "_blank")}
+                asChild
                 variant="outline"
                 size="lg"
                 className="border-white/30 text-white hover:bg-white/10 px-8 py-4 text-lg bg-slate-600"
               >
-                <MessageCircle className="mr-2 w-5 h-5" />
-                WhatsApp
+                <a href="https://wa.me/25768497372" target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="mr-2 w-5 h-5" />
+                  WhatsApp
+                </a>
               </Button>
             </div>
           </motion.div>
@@ -728,10 +730,12 @@ export default function Portfolio() {
             size="lg"
             variant="outline"
             className="border-white text-white hover:bg-white hover:text-gray-900 px-8 py-4 bg-slate-600"
-            onClick={() => window.open("https://wa.me/25768497372", "_blank")}
+            asChild
           >
-            <MessageCircle className="mr-2 w-5 h-5" />
-            {t.promo.button}
+            <a href="https://wa.me/25768497372" target="_blank" rel="noopener noreferrer">
+              <MessageCircle className="mr-2 w-5 h-5" />
+              {t.promo.button}
+            </a>
           </Button>
         </div>
       </motion.section>
@@ -1019,20 +1023,24 @@ export default function Portfolio() {
                       {project.url && (
                         <Button
                           className={`${theme.gradient} hover:opacity-90 text-white`}
-                          onClick={() => window.open(project.url, "_blank")}
+                          asChild
                         >
-                          <ExternalLink className="w-4 h-4 mr-2" />
-                          {t.projects.visitLabel}
+                          <a href={project.url} target="_blank" rel="noopener noreferrer">
+                            <ExternalLink className="w-4 h-4 mr-2" />
+                            {t.projects.visitLabel}
+                          </a>
                         </Button>
                       )}
                       {project.downloadUrl && (
                         <Button
                           variant="outline"
                           className="border-white/30 text-white hover:bg-white/10 bg-green-800"
-                          onClick={() => window.open(project.downloadUrl, "_blank")}
+                          asChild
                         >
-                          <Download className="w-4 h-4 mr-2" />
-                          {t.projects.storeLabel}
+                          <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer">
+                            <Download className="w-4 h-4 mr-2" />
+                            {t.projects.storeLabel}
+                          </a>
                         </Button>
                       )}
                     </div>
@@ -1143,10 +1151,12 @@ export default function Portfolio() {
                     <div className="mt-8">
                       <Button
                         className="w-full bg-green-600 hover:bg-green-700 py-4 text-lg text-white"
-                        onClick={() => window.open("https://wa.me/25768497372", "_blank")}
+                        asChild
                       >
-                        <MessageCircle className="w-5 h-5 mr-2" />
-                        {t.contact.whatsapp}
+                        <a href="https://wa.me/25768497372" target="_blank" rel="noopener noreferrer">
+                          <MessageCircle className="w-5 h-5 mr-2" />
+                          {t.contact.whatsapp}
+                        </a>
                       </Button>
                     </div>
 
@@ -1157,51 +1167,61 @@ export default function Portfolio() {
                           size="sm"
                           variant="outline"
                           className="border-white/30 text-white hover:bg-white/10 bg-gray-800"
-                          onClick={() =>
-                            window.open("https://www.linkedin.com/in/niyondiko-joffre-062840277", "_blank")
-                          }
+                          asChild
                         >
-                          <Linkedin className="w-4 h-4" />
+                          <a href="https://www.linkedin.com/in/niyondiko-joffre-062840277" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+                            <Linkedin className="w-4 h-4" />
+                          </a>
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           className="border-white/30 text-white hover:bg-white/10 bg-gray-800"
-                          onClick={() => window.open("https://www.github.com/JubuNiyokoDev", "_blank")}
+                          asChild
                         >
-                          <Github className="w-4 h-4" />
+                          <a href="https://www.github.com/JubuNiyokoDev" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub">
+                            <Github className="w-4 h-4" />
+                          </a>
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           className="border-white/30 text-white hover:bg-white/10 bg-gray-800"
-                          onClick={() => window.open("https://www.facebook.com/jubuniyoko", "_blank")}
+                          asChild
                         >
-                          <Facebook className="w-4 h-4" />
+                          <a href="https://www.facebook.com/jubuniyoko" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+                            <Facebook className="w-4 h-4" />
+                          </a>
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           className="border-white/30 text-white hover:bg-white/10 bg-gray-800"
-                          onClick={() => window.open("https://www.instagram.com/jubu_niyoko", "_blank")}
+                          asChild
                         >
-                          <Instagram className="w-4 h-4" />
+                          <a href="https://www.instagram.com/jubu_niyoko" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+                            <Instagram className="w-4 h-4" />
+                          </a>
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           className="border-white/30 text-white hover:bg-white/10 bg-gray-800"
-                          onClick={() => window.open("https://x.com/jubu_niyoko", "_blank")}
+                          asChild
                         >
-                          <Twitter className="w-4 h-4" />
+                          <a href="https://x.com/jubu_niyoko" target="_blank" rel="noopener noreferrer" aria-label="X" title="X">
+                            <Twitter className="w-4 h-4" />
+                          </a>
                         </Button>
                         <Button
                           size="sm"
                           variant="outline"
                           className="border-white/30 text-white hover:bg-white/10 bg-gray-800"
-                          onClick={() => window.open("https://www.youtube.com/@JubuNiyoko", "_blank")}
+                          asChild
                         >
-                          <Youtube className="w-4 h-4" />
+                          <a href="https://www.youtube.com/@JubuNiyoko" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+                            <Youtube className="w-4 h-4" />
+                          </a>
                         </Button>
                       </div>
                     </div>
