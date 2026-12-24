@@ -77,6 +77,13 @@ const themes = {
   },
 }
 
+const projectGroups = [
+  { key: "mobile", ids: ["goalsage", "storytus", "ikigabo", "imbonakazoza", "techsafe"] },
+  { key: "web", ids: ["comlab", "iwanje", "novaris", "shopsync"] },
+  { key: "games", ids: ["tumble-togs", "orbit-jump"] },
+  { key: "tools", ids: ["video-tools"] },
+] as const
+
 const translations = {
   fr: {
     nav: {
@@ -208,6 +215,7 @@ const translations = {
       title: "Projets",
       featuresLabel: "Fonctionnalités",
       techLabel: "Technologies",
+      groups: { mobile: "Applications mobiles", web: "Plateformes web", games: "Jeux vidéo", tools: "Outils en ligne" },
       visitLabel: "Visiter",
       storeLabel: "Google Play",
       list: [
@@ -305,7 +313,15 @@ const translations = {
             "Jeu de fusion gratuit dans le navigateur : assemblez le linge dans un sèche-linge qui tourne.",
           features: ["Jouable sans installation", "Mobile & ordinateur"],
           tech: ["JavaScript", "HTML5"],
-          url: "https://jubuniyoko.itch.io/tumble-togs",
+          links: [
+            { label: "Page du jeu", url: "https://jubuniyokodev.github.io/tumble-togs/about/fr/" },
+            { label: "Telegram", url: "https://t.me/TumbleTogsBot/play" },
+            { label: "GamePix", url: "https://www.gamepix.com/play/tumble-togs" },
+            { label: "Playgama", url: "https://playgama.ai/play/zik232gbbowyvj" },
+            { label: "itch.io", url: "https://jubuniyoko.itch.io/tumble-togs" },
+            { label: "X", url: "https://x.com/jubu_niyoko/status/2135400210792681832" },
+            { label: "YouTube", url: "https://www.youtube.com/watch?v=MKS-ANxpT6A" },
+          ],
           status: "En ligne",
         },
         {
@@ -315,7 +331,15 @@ const translations = {
             "Jeu d'arcade à un seul bouton : un chat de l'espace saute de planète en planète.",
           features: ["Jouable sans installation", "Mobile & ordinateur"],
           tech: ["JavaScript", "HTML5"],
-          url: "https://jubuniyoko.itch.io/orbit-jump",
+          links: [
+            { label: "Page du jeu", url: "https://jubuniyokodev.github.io/orbit-jump/about/fr/" },
+            { label: "Telegram", url: "https://t.me/OrbitJumpPlayBot/play" },
+            { label: "GamePix", url: "https://www.gamepix.com/play/orbit-jump-space-cat" },
+            { label: "Playgama", url: "https://playgama.ai/play/g6nttllmacdnny" },
+            { label: "itch.io", url: "https://jubuniyoko.itch.io/orbit-jump" },
+            { label: "X", url: "https://x.com/jubu_niyoko/status/2135402151845249254" },
+            { label: "YouTube", url: "https://www.youtube.com/watch?v=ERTtYgDgffU" },
+          ],
           status: "En ligne",
         },
         {
@@ -489,6 +513,7 @@ const translations = {
       title: "Projects",
       featuresLabel: "Features",
       techLabel: "Technologies",
+      groups: { mobile: "Mobile apps", web: "Web platforms", games: "Video games", tools: "Online tools" },
       visitLabel: "Visit",
       storeLabel: "Google Play",
       list: [
@@ -585,7 +610,15 @@ const translations = {
             "Free browser merge puzzle: combine laundry inside a spinning dryer.",
           features: ["No installation", "Phone & computer"],
           tech: ["JavaScript", "HTML5"],
-          url: "https://jubuniyoko.itch.io/tumble-togs",
+          links: [
+            { label: "Game page", url: "https://jubuniyokodev.github.io/tumble-togs/about/en/" },
+            { label: "Telegram", url: "https://t.me/TumbleTogsBot/play" },
+            { label: "GamePix", url: "https://www.gamepix.com/play/tumble-togs" },
+            { label: "Playgama", url: "https://playgama.ai/play/zik232gbbowyvj" },
+            { label: "itch.io", url: "https://jubuniyoko.itch.io/tumble-togs" },
+            { label: "X", url: "https://x.com/jubu_niyoko/status/2135400210792681832" },
+            { label: "YouTube", url: "https://www.youtube.com/watch?v=MKS-ANxpT6A" },
+          ],
           status: "Live",
         },
         {
@@ -595,7 +628,15 @@ const translations = {
             "One-button arcade game: a space cat leaps from planet to planet.",
           features: ["No installation", "Phone & computer"],
           tech: ["JavaScript", "HTML5"],
-          url: "https://jubuniyoko.itch.io/orbit-jump",
+          links: [
+            { label: "Game page", url: "https://jubuniyokodev.github.io/orbit-jump/about/en/" },
+            { label: "Telegram", url: "https://t.me/OrbitJumpPlayBot/play" },
+            { label: "GamePix", url: "https://www.gamepix.com/play/orbit-jump-space-cat" },
+            { label: "Playgama", url: "https://playgama.ai/play/g6nttllmacdnny" },
+            { label: "itch.io", url: "https://jubuniyoko.itch.io/orbit-jump" },
+            { label: "X", url: "https://x.com/jubu_niyoko/status/2135402151845249254" },
+            { label: "YouTube", url: "https://www.youtube.com/watch?v=ERTtYgDgffU" },
+          ],
           status: "Live",
         },
         {
@@ -1108,85 +1149,109 @@ export default function Portfolio() {
             <h2 className="text-4xl md:text-5xl font-bold mb-4 text-white">{t.projects.title}</h2>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {t.projects.list.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.08 }}
-              >
-                <Card className={`${theme.card} backdrop-blur-md hover:scale-[1.02] transition-all duration-300 h-full`}>
-                  <CardContent className="p-8">
-                    <div className="flex justify-between items-start mb-4 gap-3">
-                      <h3 className={`text-2xl font-bold ${theme.text}`}>{project.title}</h3>
-                      <Badge
-                        variant="outline"
-                        className={`${
-                          project.status === "En ligne" || project.status === "Live"
-                            ? "border-green-400 text-green-400"
-                            : project.status === "Publié" || project.status === "Published"
-                              ? "border-blue-400 text-blue-400"
-                              : "border-yellow-400 text-yellow-400"
-                        }`}
-                      >
-                        {project.status}
-                      </Badge>
-                    </div>
-
-                    <p className="text-gray-300 mb-6 leading-relaxed">{project.description}</p>
-
-                    <div className="mb-6">
-                      <h4 className={`font-semibold mb-3 ${theme.text}`}>{t.projects.featuresLabel}:</h4>
-                      <ul className="space-y-2">
-                        {project.features.map((feature, idx) => (
-                          <li key={idx} className="flex items-center text-sm text-gray-400">
-                            <div className={`w-1.5 h-1.5 ${theme.gradient} rounded-full mr-2 flex-shrink-0`} />
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mb-6">
-                      <h4 className={`font-semibold mb-3 ${theme.text}`}>{t.projects.techLabel}:</h4>
-                      <div className="flex flex-wrap gap-2">
-                        {project.tech.map((item, idx) => (
-                          <Badge key={idx} variant="outline" className="border-white/20 text-gray-200">
-                            {item}
+          <div className="space-y-16">
+            {projectGroups.map((group) => (
+              <div key={group.key}>
+                <h3 className="text-2xl md:text-3xl font-bold mb-8 text-white border-b border-white/20 pb-3">
+                  {t.projects.groups[group.key]}
+                </h3>
+                <div className="grid md:grid-cols-2 gap-8">
+                  {group.ids
+                    .flatMap((id) => t.projects.list.filter((project) => project.id === id))
+                    .map((project, index) => (
+                  <motion.div
+                    key={project.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.08 }}
+                  >
+                    <Card className={`${theme.card} backdrop-blur-md hover:scale-[1.02] transition-all duration-300 h-full`}>
+                      <CardContent className="p-8">
+                        <div className="flex justify-between items-start mb-4 gap-3">
+                          <h4 className={`text-2xl font-bold ${theme.text}`}>{project.title}</h4>
+                          <Badge
+                            variant="outline"
+                            className={`${
+                              project.status === "En ligne" || project.status === "Live"
+                                ? "border-green-400 text-green-400"
+                                : project.status === "Publié" || project.status === "Published"
+                                  ? "border-blue-400 text-blue-400"
+                                  : "border-yellow-400 text-yellow-400"
+                            }`}
+                          >
+                            {project.status}
                           </Badge>
-                        ))}
-                      </div>
-                    </div>
+                        </div>
 
-                    <div className="flex gap-3 flex-wrap">
-                      {project.url && (
-                        <Button
-                          className={`${theme.gradient} hover:opacity-90 text-white`}
-                          asChild
-                        >
-                          <a href={project.url} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="w-4 h-4 mr-2" />
-                            {t.projects.visitLabel}
-                          </a>
-                        </Button>
-                      )}
-                      {project.downloadUrl && (
-                        <Button
-                          variant="outline"
-                          className="border-white/30 text-white hover:bg-white/10 bg-green-800"
-                          asChild
-                        >
-                          <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer">
-                            <Download className="w-4 h-4 mr-2" />
-                            {t.projects.storeLabel}
-                          </a>
-                        </Button>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </motion.div>
+                        <p className="text-gray-300 mb-6 leading-relaxed">{project.description}</p>
+
+                        <div className="mb-6">
+                          <h5 className={`font-semibold mb-3 ${theme.text}`}>{t.projects.featuresLabel}:</h5>
+                          <ul className="space-y-2">
+                            {project.features.map((feature, idx) => (
+                              <li key={idx} className="flex items-center text-sm text-gray-400">
+                                <div className={`w-1.5 h-1.5 ${theme.gradient} rounded-full mr-2 flex-shrink-0`} />
+                                {feature}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="mb-6">
+                          <h5 className={`font-semibold mb-3 ${theme.text}`}>{t.projects.techLabel}:</h5>
+                          <div className="flex flex-wrap gap-2">
+                            {project.tech.map((item, idx) => (
+                              <Badge key={idx} variant="outline" className="border-white/20 text-gray-200">
+                                {item}
+                              </Badge>
+                            ))}
+                          </div>
+                        </div>
+
+                        <div className="flex gap-3 flex-wrap">
+                          {project.url && (
+                            <Button
+                              className={`${theme.gradient} hover:opacity-90 text-white`}
+                              asChild
+                            >
+                              <a href={project.url} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="w-4 h-4 mr-2" />
+                                {t.projects.visitLabel}
+                              </a>
+                            </Button>
+                          )}
+                          {project.links?.map((link) => (
+                            <Button
+                              key={link.label}
+                              variant="outline"
+                              className="border-white/30 text-white hover:bg-white/10 hover:text-white bg-transparent"
+                              asChild
+                            >
+                              <a href={link.url} target="_blank" rel="noopener noreferrer">
+                                <ExternalLink className="w-4 h-4 mr-2" />
+                                {link.label}
+                              </a>
+                            </Button>
+                          ))}
+                          {project.downloadUrl && (
+                            <Button
+                              variant="outline"
+                              className="border-white/30 text-white hover:bg-white/10 bg-green-800"
+                              asChild
+                            >
+                              <a href={project.downloadUrl} target="_blank" rel="noopener noreferrer">
+                                <Download className="w-4 h-4 mr-2" />
+                                {t.projects.storeLabel}
+                              </a>
+                            </Button>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                    ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
