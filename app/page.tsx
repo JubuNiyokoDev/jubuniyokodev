@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type FormEvent } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import {
   ChevronDown,
@@ -268,6 +268,66 @@ const translations = {
           downloadUrl: "https://play.google.com/store/apps/details?id=com.kithub.imbonakazoza",
           status: "Publié",
         },
+        {
+          id: "goalsage",
+          title: "GoalSage - Football Predictions",
+          description:
+            "Application de prédictions de football par IA, publiées avant le coup d'envoi et vérifiées après le match.",
+          features: ["Prédictions quotidiennes", "Historique vérifié", "Scores en direct", "Multilingue EN/FR/PT"],
+          tech: ["Python", "FastAPI", "scikit-learn", "PostgreSQL", "Redis"],
+          downloadUrl: "https://play.google.com/store/apps/details?id=com.goalsage.predictions",
+          status: "Publié",
+        },
+        {
+          id: "novaris",
+          title: "Novaris - National Learning Platform",
+          description:
+            "Plateforme d'apprentissage inclusive née dans le contexte de JuneTech 2026. Projet d'équipe : j'ai participé au développement de l'interface web et à sa mise en ligne.",
+          features: ["Apprentissage en ligne & hors ligne", "Conçue pour être accessible", "Multilingue FR/EN/RN/SW", "Projet d'équipe"],
+          tech: ["React", "TypeScript", "Tailwind CSS"],
+          url: "https://www.novaris.bi/",
+          status: "En ligne",
+        },
+        {
+          id: "shopsync",
+          title: "ShopSync - Shop Management Platform",
+          description:
+            "Plateforme de gestion pour boutiques : caisse, stock, clients et rapports, même sans connexion internet.",
+          features: ["Caisse & ventes", "Stock par boutique", "Fonctionne hors ligne", "Multi-boutiques"],
+          tech: ["SvelteKit", "Express", "PostgreSQL", "Tauri"],
+          url: "https://shopsync.rundinova.com/",
+          status: "En ligne",
+        },
+        {
+          id: "tumble-togs",
+          title: "Tumble Togs - Merge Puzzle Game",
+          description:
+            "Jeu de fusion gratuit dans le navigateur : assemblez le linge dans un sèche-linge qui tourne.",
+          features: ["Jouable sans installation", "Mobile & ordinateur"],
+          tech: ["JavaScript", "HTML5"],
+          url: "https://jubuniyoko.itch.io/tumble-togs",
+          status: "En ligne",
+        },
+        {
+          id: "orbit-jump",
+          title: "Orbit Jump - Arcade Game",
+          description:
+            "Jeu d'arcade à un seul bouton : un chat de l'espace saute de planète en planète.",
+          features: ["Jouable sans installation", "Mobile & ordinateur"],
+          tech: ["JavaScript", "HTML5"],
+          url: "https://jubuniyoko.itch.io/orbit-jump",
+          status: "En ligne",
+        },
+        {
+          id: "video-tools",
+          title: "Video Captions & Transcription Tools",
+          description:
+            "Outils en ligne qui transforment une vidéo en clip vertical sous-titré et transcrivent l'audio en texte.",
+          features: ["Sous-titres mot à mot", "Formats 9:16, 4:5, 1:1, 16:9", "Transcription & SRT"],
+          tech: ["Apify"],
+          url: "https://apify.com/jubuniyoko/vertical-video-captions",
+          status: "En ligne",
+        },
       ],
     },
     contact: {
@@ -279,7 +339,9 @@ const translations = {
         email: "Email",
         subject: "Sujet",
         message: "Message",
-        send: "Envoyer",
+        send: "Envoyer par WhatsApp",
+        sendEmail: "Envoyer par email",
+        hint: "Votre message s'ouvre déjà rempli : il ne reste qu'à l'envoyer.",
         placeholders: {
           name: "Votre nom",
           email: "votre@email.com",
@@ -486,6 +548,66 @@ const translations = {
           downloadUrl: "https://play.google.com/store/apps/details?id=com.kithub.imbonakazoza",
           status: "Published",
         },
+        {
+          id: "goalsage",
+          title: "GoalSage - Football Predictions",
+          description:
+            "AI football predictions, published before kick-off and checked after the final whistle.",
+          features: ["Daily predictions", "Verified results history", "Live scores", "Multilingual EN/FR/PT"],
+          tech: ["Python", "FastAPI", "scikit-learn", "PostgreSQL", "Redis"],
+          downloadUrl: "https://play.google.com/store/apps/details?id=com.goalsage.predictions",
+          status: "Published",
+        },
+        {
+          id: "novaris",
+          title: "Novaris - National Learning Platform",
+          description:
+            "Inclusive learning platform born around JuneTech 2026. Team project: I took part in building the web interface and putting it online.",
+          features: ["Online & offline learning", "Accessible by design", "Multilingual FR/EN/RN/SW", "Team project"],
+          tech: ["React", "TypeScript", "Tailwind CSS"],
+          url: "https://www.novaris.bi/",
+          status: "Live",
+        },
+        {
+          id: "shopsync",
+          title: "ShopSync - Shop Management Platform",
+          description:
+            "Management platform for shops: checkout, stock, customers and reports, even without internet.",
+          features: ["Checkout & sales", "Stock per store", "Works offline", "Multi-store"],
+          tech: ["SvelteKit", "Express", "PostgreSQL", "Tauri"],
+          url: "https://shopsync.rundinova.com/",
+          status: "Live",
+        },
+        {
+          id: "tumble-togs",
+          title: "Tumble Togs - Merge Puzzle Game",
+          description:
+            "Free browser merge puzzle: combine laundry inside a spinning dryer.",
+          features: ["No installation", "Phone & computer"],
+          tech: ["JavaScript", "HTML5"],
+          url: "https://jubuniyoko.itch.io/tumble-togs",
+          status: "Live",
+        },
+        {
+          id: "orbit-jump",
+          title: "Orbit Jump - Arcade Game",
+          description:
+            "One-button arcade game: a space cat leaps from planet to planet.",
+          features: ["No installation", "Phone & computer"],
+          tech: ["JavaScript", "HTML5"],
+          url: "https://jubuniyoko.itch.io/orbit-jump",
+          status: "Live",
+        },
+        {
+          id: "video-tools",
+          title: "Video Captions & Transcription Tools",
+          description:
+            "Online tools that turn a video into a captioned vertical clip and transcribe audio into text.",
+          features: ["Word-by-word captions", "9:16, 4:5, 1:1, 16:9", "Transcripts & SRT"],
+          tech: ["Apify"],
+          url: "https://apify.com/jubuniyoko/vertical-video-captions",
+          status: "Live",
+        },
       ],
     },
     contact: {
@@ -497,7 +619,9 @@ const translations = {
         email: "Email",
         subject: "Subject",
         message: "Message",
-        send: "Send",
+        send: "Send with WhatsApp",
+        sendEmail: "Send by email",
+        hint: "Your message opens already filled in: you only have to send it.",
         placeholders: {
           name: "Your name",
           email: "your@email.com",
@@ -528,6 +652,22 @@ export default function Portfolio() {
   const scrollToSection = (sectionId: string) => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" })
     setMobileMenuOpen(false)
+  }
+
+  const sendMessage = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const data = new FormData(event.currentTarget)
+    const field = (key: string) => String(data.get(key) ?? "").trim()
+    const labels = t.contact.form
+    const body = `${labels.name}: ${field("name")}\n${labels.email}: ${field("email")}\n\n${field("message")}`
+    const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null
+
+    if (submitter?.value === "email") {
+      window.location.href = `mailto:niyondikojoffreasjubu@gmail.com?subject=${encodeURIComponent(field("subject"))}&body=${encodeURIComponent(body.replace(/\n/g, "\r\n"))}`
+      return
+    }
+    const text = `${labels.subject}: ${field("subject")}\n${body}`
+    window.open(`https://wa.me/25768497372?text=${encodeURIComponent(text)}`, "_blank", "noopener")
   }
 
   return (
@@ -1066,12 +1206,15 @@ export default function Portfolio() {
               <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }}>
                 <Card className={`${theme.card} backdrop-blur-md`}>
                   <CardContent className="p-8">
-                    <form className="space-y-6">
+                    <form className="space-y-6" onSubmit={sendMessage}>
                       <div>
                         <label className="block text-sm font-medium text-gray-300 mb-2">{t.contact.form.name}</label>
                         <input
                           type="text"
                           className="w-full px-4 py-3 bg-black/20 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white"
+                          name="name"
+                          required
+                          aria-label={t.contact.form.name}
                           placeholder={t.contact.form.placeholders.name}
                         />
                       </div>
@@ -1081,6 +1224,9 @@ export default function Portfolio() {
                         <input
                           type="email"
                           className="w-full px-4 py-3 bg-black/20 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white"
+                          name="email"
+                          required
+                          aria-label={t.contact.form.email}
                           placeholder={t.contact.form.placeholders.email}
                         />
                       </div>
@@ -1090,6 +1236,9 @@ export default function Portfolio() {
                         <input
                           type="text"
                           className="w-full px-4 py-3 bg-black/20 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white"
+                          name="subject"
+                          required
+                          aria-label={t.contact.form.subject}
                           placeholder={t.contact.form.placeholders.subject}
                         />
                       </div>
@@ -1099,14 +1248,31 @@ export default function Portfolio() {
                         <textarea
                           rows={5}
                           className="w-full px-4 py-3 bg-black/20 border border-white/20 rounded-lg focus:outline-none focus:border-blue-400 text-white resize-none"
+                          name="message"
+                          required
+                          aria-label={t.contact.form.message}
                           placeholder={t.contact.form.placeholders.message}
                         />
                       </div>
 
-                      <Button type="submit" className={`w-full ${theme.gradient} hover:opacity-90 py-4 text-lg text-white`}>
-                        <Mail className="mr-2 w-5 h-5" />
+                      <Button
+                        type="submit"
+                        value="whatsapp"
+                        className={`w-full ${theme.gradient} hover:opacity-90 py-4 text-lg text-white`}
+                      >
+                        <MessageCircle className="mr-2 w-5 h-5" />
                         {t.contact.form.send}
                       </Button>
+                      <Button
+                        type="submit"
+                        value="email"
+                        variant="outline"
+                        className="w-full border-white/30 text-white hover:bg-white/10 bg-gray-800 py-4 text-lg"
+                      >
+                        <Mail className="mr-2 w-5 h-5" />
+                        {t.contact.form.sendEmail}
+                      </Button>
+                      <p className="text-sm text-gray-400 text-center">{t.contact.form.hint}</p>
                     </form>
                   </CardContent>
                 </Card>
