@@ -79,7 +79,7 @@ const themes = {
 
 const projectGroups = [
   { key: "mobile", ids: ["goalsage", "storytus", "ikigabo", "imbonakazoza", "techsafe"] },
-  { key: "web", ids: ["comlab", "iwanje", "novaris", "shopsync"] },
+  { key: "web", ids: ["comlab", "iwanje", "novaris", "shopsync", "isoko"] },
   { key: "games", ids: ["tumble-togs", "orbit-jump"] },
   { key: "tools", ids: ["video-tools"] },
 ] as const
@@ -304,6 +304,16 @@ const translations = {
           features: ["Caisse & ventes", "Stock par boutique", "Fonctionne hors ligne", "Multi-boutiques"],
           tech: ["SvelteKit", "Express", "PostgreSQL", "Tauri"],
           url: "https://shopsync.rundinova.com/",
+          status: "En ligne",
+        },
+        {
+          id: "isoko",
+          title: "Isoko - Online Storefronts for Shops",
+          description:
+            "Vitrines en ligne pour les vendeurs et les boutiques du Burundi : une image professionnelle, des produits et des promotions bien présentés, et des commandes sur WhatsApp.",
+          features: ["Vitrine en 3D à l'adresse de la boutique", "Espace vendeur : produits, prix et promotions", "Commandes sur WhatsApp", "QR code pour chaque boutique"],
+          tech: ["Next.js", "TypeScript", "PostgreSQL", "Three.js"],
+          url: "https://isoko.rundinova.com/",
           status: "En ligne",
         },
         {
@@ -601,6 +611,16 @@ const translations = {
           features: ["Checkout & sales", "Stock per store", "Works offline", "Multi-store"],
           tech: ["SvelteKit", "Express", "PostgreSQL", "Tauri"],
           url: "https://shopsync.rundinova.com/",
+          status: "Live",
+        },
+        {
+          id: "isoko",
+          title: "Isoko - Online Storefronts for Shops",
+          description:
+            "Online storefronts for sellers and shops in Burundi: a professional image, products and promotions shown at their best, and orders on WhatsApp.",
+          features: ["3D storefront at the shop's own address", "Seller space: products, prices and promotions", "Orders on WhatsApp", "QR code for every shop"],
+          tech: ["Next.js", "TypeScript", "PostgreSQL", "Three.js"],
+          url: "https://isoko.rundinova.com/en",
           status: "Live",
         },
         {
